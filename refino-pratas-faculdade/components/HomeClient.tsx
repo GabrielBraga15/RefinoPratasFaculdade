@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ButtonsCategory from "@/components/ButtonsCategory";
 import BookmarkButton from "@/components/BookmarkButton";
-import { Product } from "@/../types/products";
+import { Product } from "@/types/products";
 export default function HomeClient({
   featuredProduct,
   products,

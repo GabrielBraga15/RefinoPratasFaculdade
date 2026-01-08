@@ -3,6 +3,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import BookmarkButton from "@/components/BookmarkButton";
 import Header from "@/components/Header";
+import AddToCartButton from "@/components/BuyButtonCart";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -79,23 +80,22 @@ export default async function ProdutoPage({ params }: Props) {
             <p className="text-3xl font-bold text-green-600 mb-6">
               R$ {product.price}
             </p>
-
             {/* Category Badge */}
             <div className="mb-6">
               <span className="inline-block bg-neutral-900 text-neutral-300 px-4 py-2 rounded-full text-sm">
                 {product.category}
               </span>
             </div>
-
             {/* WhatsApp Button */}
             <a
               href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full bg-white  text-black font-semibold py-4 rounded-xl text-center hover:bg-neutral-100 transition-colors mb-8"
+              className="block w-full bg-green-600  text-white font-semibold py-4 rounded-xl text-center hover:bg-green-400 transition-colors mb-8"
             >
               Comprar pelo WhatsApp
             </a>
+            <AddToCartButton product={product} />
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react"; // Sugestão de ícone, ou use um SVG
 import Link from "next/link"; // Se estiver usando Next.js
 import Image from "next/image";
 import iconeRefino from "@/public/iconeRefino.jpeg";
+import CartButton from "./CartButton";
 export default function Header({ showBackButton = false }) {
   return (
     <header className="sticky items-center justify-center top-0 z-50 bg-black border-b border-neutral-800 px-4 py-7 max-h-16">
@@ -21,10 +22,11 @@ export default function Header({ showBackButton = false }) {
             </Link>
           )}
         </div>
-
         {/* Centro: Logo */}
         <div className="flex items-center gap-2 absolute left-1/2 -translate-x-1/2">
-          <span className="text-lg font-semibold">Refino Pratas</span>
+          <span className="text-lg text-white font-semibold">
+            Refino Pratas
+          </span>
           <Image
             width={30}
             height={30}
@@ -33,6 +35,7 @@ export default function Header({ showBackButton = false }) {
             alt={""}
           ></Image>
         </div>
+        <CartButton />
       </div>
     </header>
   );
